@@ -20,7 +20,7 @@ interface TextProps extends RNTextProps {
 const headingVariants: TextVariant[] = ["heading", "title", "subtitle"];
 
 export const Text = React.memo(
-  forwardRef<RNText, TextProps>(
+  forwardRef<React.ComponentRef<typeof RNText>, TextProps>(
     (
       { variant = "body", lightColor, darkColor, style, children, ...props },
       ref,

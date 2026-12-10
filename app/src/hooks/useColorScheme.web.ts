@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useColorScheme as useRNColorScheme } from 'react-native';
 
 import { useModeContext } from '@/providers/mode-provider';
@@ -16,11 +16,11 @@ import { useModeContext } from '@/providers/mode-provider';
  * binary theme has no slot for, so it collapses here.
  */
 export function useColorScheme(): 'light' | 'dark' {
-  const [hasHydrated, setHasHydrated] = useState(false);
-
-  useEffect(() => {
-    setHasHydrated(true);
-  }, []);
+  const hasHydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   const system = useRNColorScheme() === 'dark' ? 'dark' : 'light';
   const scheme = useModeContext()?.scheme ?? system;
@@ -30,4 +30,9 @@ export function useColorScheme(): 'light' | 'dark' {
   }
 
   return 'light';
+}
+
+/** A no-op store: we only use it to detect client hydration. */
+function subscribe() {
+  return () => {};
 }

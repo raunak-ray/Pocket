@@ -34,3 +34,7 @@ export const Categories = sqliteTable(
     check("chk_categories_type", sql`${table.type} IN ('income', 'expense')`),
   ],
 );
+
+export const CATEGORY_TYPES = ["income", "expense"] as const;
+
+export type CategoryTypes = (typeof CATEGORY_TYPES)[number];

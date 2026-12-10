@@ -3,7 +3,6 @@ import { Text } from "@/components/ui/text";
 import { View } from "@/components/ui/view";
 import { useColor } from "@/hooks/useColor";
 import { CORNERS, FONT_SIZE, HEIGHT, RADIUS_SM } from "@/theme/globals";
-import { Search, X } from "lucide-react-native";
 import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -43,7 +42,7 @@ export function SearchBar({
 }: SearchBarProps) {
   const [internalValue, setInternalValue] = useState(value || "");
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   // Theme colors
   const cardColor = useColor("card");
@@ -62,7 +61,7 @@ export function SearchBar({
         if (debounceRef.current) {
           clearTimeout(debounceRef.current);
         }
-        (debounceRef.current as any) = setTimeout(() => {
+        debounceRef.current = setTimeout(() => {
           onSearch(text);
         }, debounceMs);
       } else if (onSearch) {
@@ -108,7 +107,7 @@ export function SearchBar({
   return (
     <View style={[baseStyle, containerStyle]}>
       {/* Left Icon */}
-      {leftIcon || <Icon name={Search} size={16} color={muted} />}
+      {leftIcon || <Icon name="search" size={16} color={muted} />}
 
       {/* Text Input */}
       <TextInput
@@ -146,7 +145,7 @@ export function SearchBar({
           accessibilityRole="button"
           accessibilityLabel="Clear search"
         >
-          <Icon name={X} size={16} color={cardColor} strokeWidth={2} />
+          <Icon name="x" size={16} color={cardColor} strokeWidth={2} />
         </TouchableOpacity>
       )}
 

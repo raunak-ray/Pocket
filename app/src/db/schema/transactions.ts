@@ -39,3 +39,5 @@ export const Transactions = sqliteTable(
     check("chk_transactions_deleted", sql`${table.isDeleted} IN (0, 1)`),
   ],
 );
+
+export type Transaction = typeof Transactions.$inferSelect;

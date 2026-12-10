@@ -1,12 +1,11 @@
 import { StyleSheet } from "react-native";
-import { ArrowLeft } from "lucide-react-native";
 
 import { Text } from "../ui/text";
 import { View } from "../ui/view";
 import { Icon } from "../ui/icon";
 
 import { useColor } from "@/hooks/useColor";
-import { BORDER_RADIUS, FONT_SIZE } from "@/theme/globals";
+import { BORDER_RADIUS } from "@/theme/globals";
 
 type HeaderProps = {
   title: string;
@@ -33,7 +32,7 @@ export default function Header({
       {showBackButton && (
         <View style={styles.left}>
           <View style={[styles.iconContainer, { backgroundColor }]}>
-            <Icon name={ArrowLeft} color={iconColor} />
+            <Icon name="arrow-left" color={iconColor} />
           </View>
         </View>
       )}
