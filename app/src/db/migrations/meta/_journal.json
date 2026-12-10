@@ -8,6 +8,20 @@
       "when": 1796887700687,
       "tag": "0000_add-categories-table",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796888306545,
+      "tag": "0001_add-transactions-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796888751401,
+      "tag": "0002_add-transactions-logs-table",
+      "breakpoints": true
     }
   ]
 }
