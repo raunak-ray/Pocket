@@ -1,10 +1,23 @@
-import { openDatabaseSync } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
+import { useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
+import { useMemo } from "react";
 
-export const sqlite = openDatabaseSync("expense-tracker.db", {
-  enableChangeListener: true,
-});
+import * as schema from "./schema";
 
-sqlite.execSync("PRAGMA foreign_keys = ON;");
+export const DATABASE_NAME = "expense-tracker.db";
 
-export const db = drizzle(sqlite);
+export function createDb(sqlite: SQLiteDatabase) {
+  return drizzle(sqlite, { schema });
+}
+
+export type Db = ReturnType<typeof createDb>;
+
+/**
+ * Returns the Drizzle client for the database opened by the nearest
+ * `<SQLiteProvider>`. Must be called from a component rendered inside it.
+ */
+export function useDb() {
+  const sqlite = useSQLiteContext();
+
+  return useMemo(() => createDb(sqlite), [sqlite]);
+}
