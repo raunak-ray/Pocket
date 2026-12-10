@@ -47,7 +47,9 @@ export default function RootLayout() {
         useSuspense
       >
         <DrizzleStudioBridge />
-        <Stack />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+        </Stack>
       </SQLiteProvider>
     </Suspense>
   );
