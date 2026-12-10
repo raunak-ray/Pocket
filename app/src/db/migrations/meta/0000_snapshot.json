@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "d6111319-309c-40f0-aa48-237560adc1c4",
+  "id": "515ccb60-22af-4b03-a557-4fdc600022c3",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "tbl_categories": {
@@ -42,8 +42,7 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false,
-          "default": "'income'"
+          "autoincrement": false
         },
         "created_at": {
           "name": "created_at",
@@ -54,11 +53,25 @@
           "default": "(unixepoch())"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "uqx_categories_idx": {
+          "name": "uqx_categories_idx",
+          "columns": [
+            "name",
+            "type"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "chk_categories_type": {
+          "name": "chk_categories_type",
+          "value": "\"tbl_categories\".\"type\" IN ('income', 'expense')"
+        }
+      }
     }
   },
   "views": {},

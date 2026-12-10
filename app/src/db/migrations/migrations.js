@@ -1,18 +1,15 @@
 // This file is required for Expo/React Native SQLite migrations - https://orm.drizzle.team/quick-sqlite/expo
 
-import journal from './meta/_journal.json';
-import m0000 from './0000_add-categories-table.sql';
-import m0001 from './0001_add-transactions-table.sql';
-import m0002 from './0002_add-transactions-logs-table.sql';
-import m0003 from './0003_add-constraint-to-tables.sql';
+import journal from "./meta/_journal.json";
+import m0000 from "./0000_create_categories_table.sql";
+import m0001 from "./0001_create_transactions_table.sql";
+import m0002 from "./0002_create_transaction_logs_table.sql";
 
-  export default {
-    journal,
-    migrations: {
-      m0000,
-m0001,
-m0002,
-m0003
-    }
-  }
-  
+export default {
+  journal,
+  migrations: {
+    m0000,
+    m0001,
+    m0002,
+  },
+};
