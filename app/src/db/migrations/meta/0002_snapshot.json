@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "693c1623-1fd0-4145-95ef-df08920d7d54",
-  "prevId": "bf298195-90b0-4884-9aea-6bbeaff5d123",
+  "id": "da39e4ef-61d9-4af2-a900-c07a084fbaa7",
+  "prevId": "ad6fc2ba-3672-4597-b376-ce368f46d7fa",
   "tables": {
     "tbl_categories": {
       "name": "tbl_categories",
@@ -42,8 +42,7 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false,
-          "default": "'income'"
+          "autoincrement": false
         },
         "created_at": {
           "name": "created_at",
@@ -54,11 +53,25 @@
           "default": "(unixepoch())"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "uqx_categories_idx": {
+          "name": "uqx_categories_idx",
+          "columns": [
+            "name",
+            "type"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "chk_categories_type": {
+          "name": "chk_categories_type",
+          "value": "\"tbl_categories\".\"type\" IN ('income', 'expense')"
+        }
+      }
     },
     "tbl_transactions": {
       "name": "tbl_transactions",
@@ -70,8 +83,8 @@
           "notNull": true,
           "autoincrement": true
         },
-        "text": {
-          "name": "text",
+        "title": {
+          "name": "title",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -84,21 +97,19 @@
           "notNull": true,
           "autoincrement": false
         },
-        "type": {
-          "name": "type",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": "'income'"
-        },
         "amount": {
           "name": "amount",
           "type": "integer",
           "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
           "notNull": false,
-          "autoincrement": false,
-          "default": 0
+          "autoincrement": false
         },
         "created_at": {
           "name": "created_at",
@@ -115,6 +126,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": "(unixepoch())"
+        },
+        "is_deleted": {
+          "name": "is_deleted",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         }
       },
       "indexes": {},
@@ -129,13 +148,22 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "no action",
+          "onDelete": "restrict",
           "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "chk_transactions_amount": {
+          "name": "chk_transactions_amount",
+          "value": "\"tbl_transactions\".\"amount\" > 0"
+        },
+        "chk_transactions_deleted": {
+          "name": "chk_transactions_deleted",
+          "value": "\"tbl_transactions\".\"is_deleted\" IN (0, 1)"
+        }
+      }
     },
     "tbl_transaction_logs": {
       "name": "tbl_transaction_logs",
@@ -151,16 +179,15 @@
           "name": "transaction_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": false,
+          "notNull": true,
           "autoincrement": false
         },
         "action": {
           "name": "action",
           "type": "text",
           "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": "'CREATE'"
+          "notNull": true,
+          "autoincrement": false
         },
         "data_before": {
           "name": "data_before",
@@ -197,13 +224,18 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "no action",
+          "onDelete": "restrict",
           "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {}
+      "checkConstraints": {
+        "chk_transaction_logs_action": {
+          "name": "chk_transaction_logs_action",
+          "value": "\"tbl_transaction_logs\".\"action\" IN ('CREATE', 'UPDATE', 'DELETE')"
+        }
+      }
     }
   },
   "views": {},
