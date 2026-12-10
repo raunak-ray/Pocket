@@ -1,11 +1,23 @@
+import { useColor } from "@/hooks/useColor";
 import { Tabs } from "expo-router";
 import { ArrowLeftRight, ChartPie, House, Settings } from "lucide-react-native";
 
 export default function TabsLayout() {
+  const background = useColor("secondary");
+  const active = useColor("primary");
+  const inactive = useColor("mutedForeground");
+  const border = useColor("border");
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarStyle: {
+          backgroundColor: background,
+          borderColor: border,
+        },
+        tabBarActiveTintColor: active,
+        tabBarInactiveTintColor: inactive,
       }}
     >
       <Tabs.Screen

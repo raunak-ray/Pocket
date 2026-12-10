@@ -10,14 +10,23 @@ import {
 import { Suspense } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
-import { DATABASE_NAME } from "@/db";
+import { createDb, DATABASE_NAME } from "@/db";
 import migrations from "@/db/migrations/migrations";
+import { seedDatabase } from "@/db/seed";
 
 async function initializeDatabase(sqlite: SQLiteDatabase) {
   await sqlite.execAsync("PRAGMA journal_mode = WAL;");
   await sqlite.execAsync("PRAGMA foreign_keys = ON;");
   await migrate(drizzle(sqlite), migrations);
   console.log("Migration Completed");
+
+  if (__DEV__) {
+    try {
+      await seedDatabase(createDb(sqlite));
+    } catch (error) {
+      console.error("[seed] Failed to seed the database:", error);
+    }
+  }
 }
 
 /** Registers the on-device database with Drizzle Studio in the Expo dev tools. */
